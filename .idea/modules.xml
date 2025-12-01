@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/Calculadora simple.iml" filepath="$PROJECT_DIR$/Calculadora simple.iml" />
+      <module fileurl="file://$PROJECT_DIR$/multiplicacionydivision/multiplicacionydivision.iml" filepath="$PROJECT_DIR$/multiplicacionydivision/multiplicacionydivision.iml" />
     </modules>
   </component>
 </project>
