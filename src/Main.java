@@ -1,31 +1,79 @@
 import java.util.Scanner;
 
 public class Main {
-
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        System.out.println("=== Calculadora: Suma y Resta ===");
-        System.out.println("1. Sumar");
-        System.out.println("2. Restar");
-        System.out.print("Selecciona una opción (1-2): ");
-
-        int opcion = scanner.nextInt();
+        System.out.println("=== CALCULADORA ===");
 
         System.out.print("Ingresa el primer número: ");
-        double num1 = scanner.nextDouble();
+        double a = sc.nextDouble();
 
         System.out.print("Ingresa el segundo número: ");
-        double num2 = scanner.nextDouble();
+        double b = sc.nextDouble();
 
-        if (opcion == 1) {
-            System.out.println("Resultado: " + (num1 + num2));
-        } else if (opcion == 2) {
-            System.out.println("Resultado: " + (num1 - num2));
-        } else {
-            System.out.println("Opción inválida.");
+        System.out.println("\nSelecciona una operación:");
+        System.out.println("1. Suma");
+        System.out.println("2. Resta");
+        System.out.println("3. Multiplicación");
+        System.out.println("4. División");
+        System.out.println("5. MCD (Máximo común divisor)");
+        System.out.println("6. MCM (Mínimo común múltiplo)");
+        System.out.print("Opción: ");
+
+        int op = sc.nextInt();
+        System.out.println();
+
+        switch (op) {
+            case 1:
+                System.out.println("Resultado: " + (a + b));
+                break;
+
+            case 2:
+                System.out.println("Resultado: " + (a - b));
+                break;
+
+            case 3:
+                System.out.println("Resultado: " + (a * b));
+                break;
+
+            case 4:
+                if (b == 0)
+                    System.out.println("Error: No se puede dividir entre 0");
+                else
+                    System.out.println("Resultado: " + (a / b));
+                break;
+
+            case 5:
+                System.out.println("Resultado: " + mcd((int)a, (int)b));
+                break;
+
+            case 6:
+                System.out.println("Resultado: " + mcm((int)a, (int)b));
+                break;
+
+            default:
+                System.out.println("Opción no válida");
         }
 
-        scanner.close();
+        sc.close();
+    }
+
+    // Función MCD usando Euclides
+    static int mcd(int x, int y) {
+        x = Math.abs(x);
+        y = Math.abs(y);
+        while (y != 0) {
+            int t = y;
+            y = x % y;
+            x = t;
+        }
+        return x;
+    }
+
+    // Función MCM usando fórmula con MCD
+    static int mcm(int x, int y) {
+        if (x == 0 || y == 0) return 0;
+        return Math.abs(x / mcd(x, y) * y);
     }
 }
